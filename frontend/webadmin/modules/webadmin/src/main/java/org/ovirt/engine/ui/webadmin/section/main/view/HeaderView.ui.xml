@@ -21,7 +21,7 @@
             <b:NavbarHeader>
                 <b:NavbarCollapseButton />
                 <b:NavbarBrand addStyleNames="obrand_headerLogoLink" ui:field="logoLink" >
-                    <img class="obrand_mastheadLogo" src="clear.cache.gif" />
+                    <img src="images/ovworks_masthead_logo.png" width="301" height="16" alt="OV-Works" style="position: relative; top: 9px; border: 0;" />
                 </b:NavbarBrand>
             </b:NavbarHeader>
             <b:NavbarCollapse>

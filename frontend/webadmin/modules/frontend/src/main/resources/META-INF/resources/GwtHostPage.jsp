@@ -75,7 +75,7 @@
                     <span class="icon-bar"></span>
                 </button>
                 <a href="javascript:;" class="navbar-brand obrand_headerLogoLink">
-                    <img class="obrand_mastheadLogo" src="clear.cache.gif">
+                    <img src="images/ovworks_masthead_logo.png" width="301" height="16" alt="OV-Works" style="position: relative; top: 9px; border: 0;">
                 </a>
             </div>
             <div class="collapse navbar-collapse">
