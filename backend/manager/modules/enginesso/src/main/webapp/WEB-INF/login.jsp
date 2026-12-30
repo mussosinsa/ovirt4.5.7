@@ -156,8 +156,8 @@
 
             <footer class="pf-c-login__footer">
                 <p class="obrand_loginPageSubtitle">
-                    <%-- Intentionally hard-coded: must not depend on the installed brands or the UI locale. --%>
-                    OV-Works는 엔터프라이즈 전체 인프라를 관리하기 위해 설계된 오픈 소스 분산 가상화 솔루션입니다.
+                    <%-- Intentionally hard-coded: must not depend on the installed brands. --%>
+                    <fmt:message key="loginpage.subtitle" bundle="${loginpage}" />
                 </p>
             </footer>
         </div>

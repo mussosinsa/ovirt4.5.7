@@ -33,8 +33,8 @@
     <set-configuration-property name="locale.useragent" value="Y" />
 
     <!-- Supported locales (defined via maven property) -->
-    <extend-property name="locale" values="ko_KR" />
-    <set-property name="locale" value="ko_KR" />
+    <extend-property name="locale" values="${gwt.locale}" />
+    <set-property name="locale" value="${gwt.locale}" />
     <set-property-fallback name="locale" value="ko_KR" />
 
     <!-- GWT CSS obfuscation style -->

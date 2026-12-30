@@ -10,6 +10,14 @@ public interface ApplicationConstants extends CommonApplicationConstants {
 
     String aboutPopupCaption();
 
+    String aboutComponentLabel();
+
+    String aboutProductLabel();
+
+    String aboutUserNameLabel();
+
+    String aboutVersionLabel();
+
     String ovirtVersionAbout();
 
     String actionTableRefreshPageButtonLabel();

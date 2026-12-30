@@ -7,8 +7,9 @@
     xmlns:b="urn:import:org.gwtbootstrap3.client.ui">
 
     <!-- The product information is intentionally hard-coded: it must not depend on the
-         installed brands, the UI locale or the ProductRPMVersion configuration value. -->
+         installed brands or the ProductRPMVersion configuration value. -->
 
+    <ui:with field='constants' type='org.ovirt.engine.ui.webadmin.ApplicationConstants'/>
     <ui:with field='resources' type='org.ovirt.engine.ui.webadmin.ApplicationResources'/>
 
     <ui:style>
@@ -79,25 +80,25 @@
             </b:Row>
             <b:Row>
                 <b:Column size="SM_12">
-                    <g:InlineLabel text="제품명 :" addStyleNames="{style.label}" />
+                    <g:InlineLabel text="{constants.aboutProductLabel}" addStyleNames="{style.label}" />
                     <g:InlineLabel text="OV-Works 2.4" />
                 </b:Column>
             </b:Row>
             <b:Row>
                 <b:Column size="SM_12">
-                    <g:InlineLabel text="세부버전 :" addStyleNames="{style.label}" />
+                    <g:InlineLabel text="{constants.aboutVersionLabel}" addStyleNames="{style.label}" />
                     <g:InlineLabel text="V2.4.5.9" />
                 </b:Column>
             </b:Row>
             <b:Row>
                 <b:Column size="SM_12">
-                    <g:InlineLabel text="구성요소명 :" addStyleNames="{style.label}" />
+                    <g:InlineLabel text="{constants.aboutComponentLabel}" addStyleNames="{style.label}" />
                     <g:InlineLabel text="OV-Works Engine 4.5.7-1.el9" />
                 </b:Column>
             </b:Row>
             <b:Row addStyleNames="{style.userNameRow}">
                 <b:Column size="SM_12">
-                    <g:InlineLabel text="사용자 이름:" addStyleNames="{style.label}" />
+                    <g:InlineLabel text="{constants.aboutUserNameLabel}" addStyleNames="{style.label}" />
                     <g:InlineLabel ui:field="userNameText" />
                 </b:Column>
             </b:Row>

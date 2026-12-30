@@ -26,9 +26,10 @@ import org.slf4j.LoggerFactory;
  * <ol>
  *   <li>The existence of a locale parameter</li>
  *   <li>If no parameter, check for a locale cookie</li>
- *   <li>If no cookie, check the accept headers of the request</li>
- *   <li>If no headers, then default to the US locale</li>
+ *   <li>If no cookie, then default to the Korean locale</li>
  * </ol>
+ * The accept headers of the request are intentionally ignored, so that Korean is displayed until the user selects
+ * another language.
  */
 public class LocaleFilter implements Filter {
     /**
@@ -49,7 +50,7 @@ public class LocaleFilter implements Filter {
     /**
      * The default locale.
      */
-    public static final Locale DEFAULT_LOCALE = Locale.US;
+    public static final Locale DEFAULT_LOCALE = Locale.KOREA;
 
     /**
      * The extension of the properties file containing the available languages.
@@ -82,12 +83,11 @@ public class LocaleFilter implements Filter {
     }
 
     /**
-     * Check for locale in 4 steps:
+     * Check for locale in 3 steps:
      * <ol>
      *   <li>If no cookies exist, then check for a locale parameter and use that.</li>
      *   <li>Check if the cookie exists which selects the locale.</li>
-     *   <li>If no locale parameter exists, check the accept headers.</li>
-     *   <li>Default to the US locale</li>
+     *   <li>Default to the Korean locale</li>
      * </ol>
      * @param request The {@code HttpServletRequest}
      * @return The determined {@code Locale}
@@ -101,10 +101,6 @@ public class LocaleFilter implements Filter {
         }
         // Step 3.
         if (locale == null) { // No selected locale in cookies.
-            locale = request.getLocale();
-        }
-        // Step 4.
-        if (locale == null) { // No accept headers.
             locale = DEFAULT_LOCALE;
         }
         Locale resolvedLocale = lookupSupportedLocale(locale, getLocaleKeys());
@@ -194,7 +190,8 @@ public class LocaleFilter implements Filter {
     public static Locale getLocaleFromRequest(final HttpServletRequest request) {
         Locale locale = (Locale) request.getAttribute(LOCALE);
         if (locale == null) {
-            log.error("no locale in request -- code problem -- check LocaleFilter configuration. Defaulting to US");
+            log.error("no locale in request -- code problem -- check LocaleFilter configuration. Defaulting to {}",
+                    DEFAULT_LOCALE);
             locale = DEFAULT_LOCALE;
         }
         return locale;

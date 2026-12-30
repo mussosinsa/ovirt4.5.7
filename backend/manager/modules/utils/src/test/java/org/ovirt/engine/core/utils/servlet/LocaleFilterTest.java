@@ -1,5 +1,6 @@
 package org.ovirt.engine.core.utils.servlet;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -7,6 +8,7 @@ import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -47,7 +49,7 @@ public class LocaleFilterTest {
 
     @Test
     public void testDoFilterFromParameter() throws IOException, ServletException {
-        Locale testLocale = Locale.GERMANY;
+        Locale testLocale = Locale.US;
         when(mockRequest.getParameter(LocaleFilter.LOCALE)).thenReturn(testLocale.toString());
         testFilter.doFilter(mockRequest, mockResponse, mockChain);
         verify(mockChain).doFilter(mockRequest, mockResponse);
@@ -59,8 +61,8 @@ public class LocaleFilterTest {
 
     @Test
     public void testDoFilterFromParameterWithCookie() throws IOException, ServletException {
-        Locale testLocale = Locale.JAPAN;
-        Cookie[] cookies = createCookies(Locale.GERMAN);
+        Locale testLocale = Locale.US;
+        Cookie[] cookies = createCookies(Locale.KOREA);
         when(mockRequest.getParameter(LocaleFilter.LOCALE)).thenReturn(testLocale.toString());
         when(mockRequest.getCookies()).thenReturn(cookies);
         testFilter.doFilter(mockRequest, mockResponse, mockChain);
@@ -71,7 +73,7 @@ public class LocaleFilterTest {
 
     @Test
     public void testDoFilterFromCookie() throws IOException, ServletException {
-        Locale testLocale = Locale.GERMANY;
+        Locale testLocale = Locale.US;
         Cookie[] cookies = createCookies(testLocale);
         when(mockRequest.getCookies()).thenReturn(cookies);
         testFilter.doFilter(mockRequest, mockResponse, mockChain);
@@ -84,8 +86,8 @@ public class LocaleFilterTest {
     public void testDoFilterFromCookieNull() throws IOException, ServletException {
         testFilter.doFilter(mockRequest, mockResponse, mockChain);
         verify(mockChain).doFilter(mockRequest, mockResponse);
-        //Verify that it defaulted to the US locale
-        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.US);
+        //Verify that it defaulted to the Korean locale
+        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.KOREA);
         verify(mockResponse, times(1)).addCookie(any());
     }
 
@@ -97,18 +99,30 @@ public class LocaleFilterTest {
         when(mockRequest.getCookies()).thenReturn(cookies);
         testFilter.doFilter(mockRequest, mockResponse, mockChain);
         verify(mockChain).doFilter(mockRequest, mockResponse);
-        //Verify that it defaulted to the US locale
-        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.US);
+        //Verify that it defaulted to the Korean locale
+        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.KOREA);
         verify(mockResponse, times(1)).addCookie(any());
     }
 
     @Test
-    public void testDoFilterFromRequest() throws IOException, ServletException {
-        when(mockRequest.getLocale()).thenReturn(Locale.JAPANESE);
+    public void testDoFilterIgnoresAcceptHeaders() throws IOException, ServletException {
+        when(mockRequest.getLocale()).thenReturn(Locale.US);
         testFilter.doFilter(mockRequest, mockResponse, mockChain);
         verify(mockChain).doFilter(mockRequest, mockResponse);
         verify(mockResponse, times(1)).addCookie(any());
-        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.JAPAN);
+        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.KOREA);
+    }
+
+    @Test
+    public void testDoFilterUnsupportedLocale() throws IOException, ServletException {
+        when(mockRequest.getParameter(LocaleFilter.LOCALE)).thenReturn(Locale.JAPAN.toString());
+        testFilter.doFilter(mockRequest, mockResponse, mockChain);
+        verify(mockRequest).setAttribute(LocaleFilter.LOCALE, Locale.KOREA);
+    }
+
+    @Test
+    public void testSupportedLocales() {
+        assertEquals(Arrays.asList("en_US", "ko_KR"), LocaleFilter.getLocaleKeys());
     }
 
     @Test

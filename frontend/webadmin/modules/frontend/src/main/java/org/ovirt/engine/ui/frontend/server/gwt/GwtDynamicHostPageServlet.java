@@ -226,7 +226,7 @@ public abstract class GwtDynamicHostPageServlet extends HttpServlet {
     /**
      * Get the user locale from the request. The {@code LocaleFilter} should have populated the value.
      * @param request {@code ServletRequest} that contains the locale used to look up the messages.
-     * @return The {@code Locale} from the request. if not found defaults to Locale.US
+     * @return The {@code Locale} from the request. if not found defaults to {@code LocaleFilter.DEFAULT_LOCALE}
      */
     private Locale getLocaleFromRequest(final ServletRequest request) {
         Locale locale = (Locale) request.getAttribute(LocaleFilter.LOCALE); //$NON-NLS-1$

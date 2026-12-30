@@ -45,8 +45,8 @@
     <!-- By default, compile for Firefox browser only, use 'all-user-agents' profile to compile for all browsers -->
     <gwt.userAgent>gecko1_8</gwt.userAgent>
     <!-- Control target locales for GWT compilation, maps to 'locale' deferred binding property in *.gwt.xml -->
-    <!-- By default, only English locale is supported, see 'all-langs' profile for a complete list -->
-    <gwt.locale>en_US</gwt.locale>
+    <!-- Only the Korean (default) and English locales are supported -->
+    <gwt.locale>en_US,ko_KR</gwt.locale>
     <!-- By default, engine port is 8080 -->
     <engine.port.http>8080</engine.port.http>
     <!-- GWT CSS obfuscation style. production should be 'obf', use 'pretty' in development for easier css debugging -->
@@ -144,7 +144,7 @@
     <profile>
       <id>all-langs</id>
       <properties>
-        <gwt.locale>en_US,es_ES,fr_FR,ja_JP,pt_BR,zh_CN,de_DE,ko_KR,it_IT,cs_CZ,ka_GE</gwt.locale>
+        <gwt.locale>en_US,ko_KR</gwt.locale>
       </properties>
     </profile>
     <profile>

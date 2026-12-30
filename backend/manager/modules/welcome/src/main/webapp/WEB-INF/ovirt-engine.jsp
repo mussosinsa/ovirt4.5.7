@@ -4,6 +4,7 @@
 <%@ taglib prefix="obrand" uri="obrand" %>
 <fmt:setLocale value="${locale}" />
 <fmt:setBundle basename="languages" var="lang" />
+<fmt:setBundle basename="welcome-messages" var="welcomepage" />
 
 <!DOCTYPE html>
 <html>
@@ -39,7 +40,9 @@
                     </a>
                 </div>
                 <div class="pf-l-split__item obrand_welcomePageVersionText">
-                    OV-Works Engine 4.5.7-1.el9 버전
+                    <fmt:message key="welcomepage.version" bundle="${welcomepage}">
+                        <fmt:param value="OV-Works Engine 4.5.7-1.el9" />
+                    </fmt:message>
                 </div>
             </div>
 
@@ -80,12 +83,12 @@
                     <c:remove var="error_description" scope="session"/>
                 </c:if>
 
-                <%-- Intentionally hard-coded: must not depend on the installed brands' welcome templates,
-                     the UI locale or the ProductRPMVersion configuration value. --%>
+                <%-- Intentionally hard-coded: must not depend on the installed brands' welcome templates
+                     or the ProductRPMVersion configuration value. --%>
                 <div class="pf-l-stack__item welcome-template">
                     <div class="container-fluid">
-                        <div class="welcome-section-title">포털</div>
-                        <div class="welcome-link"><a id="WelcomePage_webadmin" href="webadmin/?locale=${requestScope['locale']}">관리 포털</a></div>
+                        <div class="welcome-section-title"><fmt:message key="welcomepage.portal_title" bundle="${welcomepage}" /></div>
+                        <div class="welcome-link"><a id="WelcomePage_webadmin" href="webadmin/?locale=${requestScope['locale']}"><fmt:message key="welcomepage.portal_admin" bundle="${welcomepage}" /></a></div>
                     </div>
                 </div>
 

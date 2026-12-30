@@ -19,11 +19,11 @@ public class LocaleUtilsTest {
 
     @Test
     public void testGetLocaleFromStringStringWithDefault() {
-        assertEquals(Locale.US, LocaleUtils.getLocaleFromString(null, true), "The locale should be en-US");
-        assertEquals(Locale.US, LocaleUtils.getLocaleFromString("notalocale", true),
-                "The locale should be en-US");
-        assertEquals(Locale.US, LocaleUtils.getLocaleFromString("index.html", true),
-                "The locale should be en-US");
+        assertEquals(Locale.KOREA, LocaleUtils.getLocaleFromString(null, true), "The locale should be ko-KR");
+        assertEquals(Locale.KOREA, LocaleUtils.getLocaleFromString("notalocale", true),
+                "The locale should be ko-KR");
+        assertEquals(Locale.KOREA, LocaleUtils.getLocaleFromString("index.html", true),
+                "The locale should be ko-KR");
         assertEquals(Locale.JAPANESE, LocaleUtils.getLocaleFromString("ja", true), "The locale should be jp");
     }
 

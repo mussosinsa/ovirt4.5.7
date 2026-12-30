@@ -23,7 +23,7 @@ public class LocaleUtils {
      * default {@code Locale} if a locale cannot be found and the passed in
      * flag is set to true.
      * @param localeString The string to find the {@code Locale} in.
-     * @param returnNull If {@code true} return Locale.US if a locale cannot be
+     * @param returnNull If {@code true} return the default locale if a locale cannot be
      * determined from the localeString. if false return null if the locale
      * cannot be determined.
      * @return The {@code Locale} determined in the method.

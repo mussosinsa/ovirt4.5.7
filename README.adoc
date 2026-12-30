@@ -338,9 +338,9 @@ For example, to build for Firefox and Chrome:
 +
 To build for all supported browsers, use `BUILD_ALL_USER_AGENTS=1`.
 +
-For example, to build only the English and Japanese locale:
+For example, to build only the Korean locale:
 +
-  DEV_EXTRA_BUILD_FLAGS_GWT_DEFAULTS="-Dgwt.locale=en_US,ja_JP"
+  DEV_EXTRA_BUILD_FLAGS_GWT_DEFAULTS="-Dgwt.locale=ko_KR"
 +
 To build for all supported locales, use `BUILD_LOCALES=1`.
 
