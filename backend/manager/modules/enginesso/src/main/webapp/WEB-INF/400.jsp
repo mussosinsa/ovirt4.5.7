@@ -15,6 +15,15 @@
     <title><fmt:message key="badrequestpage.title" bundle="${badrequestpage}" /></title>
     <obrand:stylesheets />
     <obrand:javascripts />
+    <style>
+        .ovworks-logo {
+            display: block;
+            width: 120px;
+            height: 45px;
+            background: url(${pageContext.servletContext.contextPath}/images/ovworks_logo.png) no-repeat;
+            background-size: 120px 45px;
+        }
+    </style>
 </head>
 <body class="pf-c-page ovirt-container">
     <obrand:background-image />
@@ -25,7 +34,7 @@
             <div class="pf-l-split">
                 <div class="pf-l-split__item">
                     <a href="${pageContext.request.contextPath}/" class="obrand_welcomePageLogoLink">
-                        <span class="obrand_welcomePageLogo"></span>
+                        <span class="ovworks-logo"></span>
                     </a>
                 </div>
                 <%--

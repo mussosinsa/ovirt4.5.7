@@ -18,11 +18,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <obrand:favicon />
     <title>
-        <fmt:message key="product" />
+        OV-Works Engine
         <fmt:message key="changepasswordpage.title" bundle="${changepasswordpage}" />
     </title>
     <obrand:stylesheets />
     <obrand:javascripts />
+    <style>
+        .ovworks-logo {
+            display: block;
+            width: 120px;
+            height: 45px;
+            background: url(images/ovworks_logo.png) no-repeat;
+            background-size: 120px 45px;
+        }
+    </style>
 </head>
 <body class="ovirt-container">
     <c:if test="${ssoSession.clientId == null}">
@@ -46,7 +55,7 @@
         <div class="pf-c-login__container">
             <header class="pf-c-login__header">
                 <a href="${ssoContext.engineUrl}" class="pf-c-brand obrand_loginPageLogoLink">
-                    <div class="obrand_loginPageLogo"></div>
+                    <div class="ovworks-logo"></div>
                 </a>
             </header>
 
