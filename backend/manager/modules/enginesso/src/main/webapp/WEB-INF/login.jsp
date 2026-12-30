@@ -20,12 +20,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <obrand:favicon />
     <title>
-        <fmt:message key="product" />
+        OV-Works Engine
         <fmt:message key="loginpage.title" bundle="${loginpage}" />
     </title>
     <obrand:stylesheets />
     <obrand:javascripts />
     <script src="retain-fragment.js" type="text/javascript"></script>
+    <style>
+        .ovworks-logo {
+            display: block;
+            width: 120px;
+            height: 45px;
+            background: url(images/ovworks_logo.png) no-repeat;
+            background-size: 120px 45px;
+        }
+    </style>
 </head>
 <body class="ovirt-container">
     <c:if test="${ssoSession.status == 'authenticated'}">
@@ -50,7 +59,7 @@
 
             <header class="pf-c-login__header">
                 <a href="${ssoContext.engineUrl}" class="pf-c-brand obrand_loginPageLogoLink">
-                    <div class="obrand_loginPageLogo"></div>
+                    <div class="ovworks-logo"></div>
                 </a>
             </header>
 
@@ -147,7 +156,8 @@
 
             <footer class="pf-c-login__footer">
                 <p class="obrand_loginPageSubtitle">
-                    <fmt:message key="obrand.loginpage.subtitle" />
+                    <%-- Intentionally hard-coded: must not depend on the installed brands or the UI locale. --%>
+                    OV-Works는 엔터프라이즈 전체 인프라를 관리하기 위해 설계된 오픈 소스 분산 가상화 솔루션입니다.
                 </p>
             </footer>
         </div>
