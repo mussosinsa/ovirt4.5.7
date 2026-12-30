@@ -12,10 +12,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <obrand:favicon />
-    <title><fmt:message key="obrand.welcome.title" /></title>
+    <title>OV-Works Open Virtualization Manager</title>
     <obrand:stylesheets />
     <obrand:javascripts />
     <script src="welcome-locale-selector.js" type="text/javascript"></script>
+    <style>
+        .ovworks-logo {
+            display: block;
+            width: 120px;
+            height: 45px;
+            background: url(images/ovworks_logo.png) no-repeat;
+            background-size: 120px 45px;
+        }
+    </style>
 </head>
 <body class="pf-c-page ovirt-container">
     <obrand:background-image />
@@ -25,14 +34,12 @@
         <section class="pf-c-page__main-section welcome-section">
             <div class="pf-l-split">
                 <div class="pf-l-split__item">
-                    <a href="<obrand:messages key="obrand.common.vendor_url" />" class="obrand_welcomePageLogoLink">
-                        <span class="obrand_welcomePageLogo"></span>
+                    <a href="http://www.saeoll.com" class="obrand_welcomePageLogoLink">
+                        <span class="ovworks-logo"></span>
                     </a>
                 </div>
                 <div class="pf-l-split__item obrand_welcomePageVersionText">
-                    <fmt:message key="obrand.welcome.version">
-                        <fmt:param value="${requestScope['version']}" />
-                    </fmt:message>
+                    OV-Works Engine 4.5.7-1.el9 버전
                 </div>
             </div>
 
@@ -73,14 +80,13 @@
                     <c:remove var="error_description" scope="session"/>
                 </c:if>
 
-                <div class="pf-l-stack__item welcome-preamble-template">
-                    <%-- This is where the __welcome-preamble__ template is inserted --%>
-                    ${requestScope['preamble'].toString()}
-                </div>
-
+                <%-- Intentionally hard-coded: must not depend on the installed brands' welcome templates,
+                     the UI locale or the ProductRPMVersion configuration value. --%>
                 <div class="pf-l-stack__item welcome-template">
-                    <%-- This is where the __welcome__ template is inserted --%>
-                    ${requestScope['sections'].toString()}
+                    <div class="container-fluid">
+                        <div class="welcome-section-title">포털</div>
+                        <div class="welcome-link"><a id="WelcomePage_webadmin" href="webadmin/?locale=${requestScope['locale']}">관리 포털</a></div>
+                    </div>
                 </div>
 
                 <div class="pf-l-stack__item locale-select">

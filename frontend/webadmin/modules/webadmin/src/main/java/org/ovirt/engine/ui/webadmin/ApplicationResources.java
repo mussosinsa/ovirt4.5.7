@@ -482,6 +482,12 @@ public interface ApplicationResources extends CommonApplicationResources {
     @Source("images/glusterAsyncTasks/remove_brick_commit_required.png")
     ImageResource removeBrickCommitRequired();
 
+    @Source("images/ovworks_about_bg.png")
+    ImageResource ovWorksAboutBackground();
+
+    @Source("images/ovworks_logo.png")
+    ImageResource ovWorksLogo();
+
     @Source("images/container.png")
     ImageResource container();
 }

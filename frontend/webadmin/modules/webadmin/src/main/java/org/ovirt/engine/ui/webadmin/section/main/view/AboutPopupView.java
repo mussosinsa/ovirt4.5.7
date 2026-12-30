@@ -1,11 +1,10 @@
 package org.ovirt.engine.ui.webadmin.section.main.view;
 
-import org.gwtbootstrap3.client.ui.Anchor;
-import org.gwtbootstrap3.client.ui.html.Div;
 import org.ovirt.engine.ui.common.view.AbstractPopupView;
 import org.ovirt.engine.ui.common.widget.dialog.OVirtBootstrapModal;
 import org.ovirt.engine.ui.common.widget.dialog.PopupNativeKeyPressHandler;
-import org.ovirt.engine.ui.webadmin.ApplicationDynamicMessages;
+import org.ovirt.engine.ui.webadmin.ApplicationResources;
+import org.ovirt.engine.ui.webadmin.gin.AssetProvider;
 import org.ovirt.engine.ui.webadmin.section.main.presenter.AboutPopupPresenterWidget;
 
 import com.google.gwt.core.client.GWT;
@@ -25,46 +24,22 @@ public class AboutPopupView extends AbstractPopupView<OVirtBootstrapModal> imple
     }
 
     @UiField
+    OVirtBootstrapModal modal;
+
+    @UiField
     Button closeIconButton;
-
-    @UiField
-    Label applicationTitle;
-
-    @UiField
-    Label versionText;
 
     @UiField
     Label userNameText;
 
-    @UiField
-    Label copyrightNotice;
-
-    @UiField
-    Anchor vendorUrl;
-
-    @UiField
-    Div logo;
-
-    private final ApplicationDynamicMessages dynamicMessages;
+    private static final ApplicationResources resources = AssetProvider.getResources();
 
     @Inject
-    public AboutPopupView(EventBus eventBus, ApplicationDynamicMessages dynamicMessages) {
+    public AboutPopupView(EventBus eventBus) {
         super(eventBus);
         initWidget(ViewUiBinder.uiBinder.createAndBindUi(this));
-        this.dynamicMessages = dynamicMessages;
-        localize();
-    }
-
-    void localize() {
-        applicationTitle.setText(dynamicMessages.applicationTitle());
-        copyrightNotice.setText(dynamicMessages.copyRightNotice());
-        vendorUrl.setText(dynamicMessages.vendorUrl());
-        vendorUrl.setHref(dynamicMessages.vendorUrl());
-    }
-
-    @Override
-    public void setVersion(String text) {
-        versionText.setText(text);
+        modal.getElement().getStyle().setBackgroundImage(
+                "url(\"" + resources.ovWorksAboutBackground().getSafeUri().asString() + "\")"); //$NON-NLS-1$ //$NON-NLS-2$
     }
 
     @Override
