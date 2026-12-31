@@ -14,6 +14,7 @@ import javax.servlet.ServletContextListener;
 import org.ovirt.engine.core.sso.api.SsoConstants;
 import org.ovirt.engine.core.sso.api.SsoContext;
 import org.ovirt.engine.core.sso.db.SsoDao;
+import org.ovirt.engine.core.sso.license.LicenseService;
 import org.ovirt.engine.core.sso.service.AuthenticationService;
 import org.ovirt.engine.core.sso.service.LocalizationService;
 import org.ovirt.engine.core.sso.service.NegotiateAuthService;
@@ -46,6 +47,7 @@ public class SsoContextListener implements ServletContextListener {
             throw new RuntimeException("Unable to build valid URLs for the SsoContext", e);
         }
 
+        ssoContext.setLicenseService(new LicenseService(localConfig));
         ssoContext.setSsoClientRegistry(ssoClientRegistry.get());
         ssoContext.setScopeDependencies(ssoDao.get().getAllSsoScopeDependencies());
         ssoContext.setSsoDefaultProfile(AuthenticationService.getDefaultProfile(ssoContext.getSsoExtensionsManager()));

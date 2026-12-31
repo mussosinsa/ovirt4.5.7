@@ -81,6 +81,7 @@ public class SsoConstants {
     public static final String INTERACTIVE_LOGIN_URI = "/interactive-login";
     public static final String INTERACTIVE_LOGIN_NEXT_AUTH_URI = "/interactive-login-next-auth";
     public static final String INTERACTIVE_REDIRECT_TO_MODULE_URI = "/interactive-redirect-to-module";
+    public static final String LICENSE_URI = "/license";
     public static final String INTERACTIVE_LOGIN_FORM_URI = "/login.html";
     public static final String INTERACTIVE_CHANGE_PASSWD_FORM_URI = "/credentials-change.html";
 

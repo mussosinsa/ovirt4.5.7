@@ -16,6 +16,7 @@ import org.ovirt.engine.api.extensions.Base;
 import org.ovirt.engine.api.extensions.aaa.Authn;
 import org.ovirt.engine.core.extensions.mgr.ConfigurationException;
 import org.ovirt.engine.core.extensions.mgr.ExtensionProxy;
+import org.ovirt.engine.core.sso.license.LicenseService;
 import org.ovirt.engine.core.sso.service.LocalizationService;
 import org.ovirt.engine.core.sso.service.NegotiateAuthService;
 import org.ovirt.engine.core.sso.service.SsoClientsRegistry;
@@ -32,6 +33,7 @@ public class SsoContext implements Serializable {
     private SsoExtensionsManager ssoExtensionsManager;
     private NegotiateAuthService negotiateAuthService;
     private LocalizationService localizationService;
+    private LicenseService licenseService;
     private String ssoDefaultProfile;
     private List<String> ssoProfiles;
     private List<String> ssoProfilesSupportingPasswd;
@@ -111,6 +113,14 @@ public class SsoContext implements Serializable {
 
     public void setSsoExtensionsManager(SsoExtensionsManager ssoExtensionsManager) {
         this.ssoExtensionsManager = ssoExtensionsManager;
+    }
+
+    public LicenseService getLicenseService() {
+        return licenseService;
+    }
+
+    public void setLicenseService(LicenseService licenseService) {
+        this.licenseService = licenseService;
     }
 
     public String getSsoDefaultProfile() {

@@ -333,6 +333,28 @@ ENGINE_EXTENSION_PATH="${ENGINE_USR}/extensions.d:${ENGINE_ETC}/extensions.d"
 ENGINE_EXTENSIONS_IGNORED=".*?(Authz)"
 
 #
+# License
+#
+# The private key and the server ID secrets are not part of the sources. They have to be
+# provided by the vendor, without them nobody can log in to the web portals.
+#
+
+# RSA private key (PKCS#8, DER) used to read the license codes.
+ENGINE_LICENSE_PRIVATE_KEY="${ENGINE_ETC}/license/private.key"
+
+# The registered license code, written by the license page.
+ENGINE_LICENSE_FILE="${ENGINE_VAR}/license/license.lic"
+
+# AES key and initialization vector of the server ID, 16 characters each.
+SENSITIVE_KEYS="${SENSITIVE_KEYS},ENGINE_LICENSE_SERVER_ID_KEY,ENGINE_LICENSE_SERVER_ID_IV"
+ENGINE_LICENSE_SERVER_ID_KEY=
+ENGINE_LICENSE_SERVER_ID_IV=
+
+# Network interface whose MAC address identifies the server. If empty, the server ID is
+# created from the first physical interface and licenses of all interfaces are accepted.
+ENGINE_LICENSE_NIC=
+
+#
 # Engine (client) SSO configuration
 #
 

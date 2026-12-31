@@ -310,6 +310,16 @@
     </servlet-mapping>
 
     <servlet>
+        <servlet-name>LicenseServlet</servlet-name>
+        <servlet-class>org.ovirt.engine.core.sso.servlets.LicenseServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LicenseServlet</servlet-name>
+        <url-pattern>/license</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
         <servlet-name>LoginForm</servlet-name>
         <jsp-file>/WEB-INF/login.jsp</jsp-file>
     </servlet>
